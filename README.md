@@ -1,4 +1,4 @@
-# claude-code-skill-nikki
+# claude-code-skill-nippo
 
 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) の custom skill（スラッシュコマンド）です。
 その日の会話内容から日報を自動生成し、[esa](https://esa.io/) に投稿します。
@@ -8,7 +8,7 @@
 Claude Code との1日の会話には、やったこと・考えたこと・学んだことが詰まっています。
 でも会話は流れていくので、振り返りが難しい。
 
-この skill を使うと、1日の終わりに `/nikki` と打つだけで、会話内容から日報を自動生成して esa に投稿できます。
+この skill を使うと、1日の終わりに `/nippo` と打つだけで、会話内容から日報を自動生成して esa に投稿できます。
 
 ## Requirements
 
@@ -22,37 +22,37 @@ Claude Code との1日の会話には、やったこと・考えたこと・学�
 ### Personal skill（全プロジェクト共通）
 
 ```bash
-mkdir -p ~/.claude/skills/nikki
-cp SKILL.md ~/.claude/skills/nikki/SKILL.md
+mkdir -p ~/.claude/skills/nippo
+cp SKILL.md ~/.claude/skills/nippo/SKILL.md
 ```
 
 ### Project skill（特定プロジェクトのみ）
 
 ```bash
-mkdir -p .claude/skills/nikki
-cp SKILL.md .claude/skills/nikki/SKILL.md
+mkdir -p .claude/skills/nippo
+cp SKILL.md .claude/skills/nippo/SKILL.md
 ```
 
 ## Usage
 
 ```
-/nikki [team_name] [category] [title_hint]
+/nippo [team_name] [category] [title_hint]
 ```
 
 ### Examples
 
 ```bash
 # Default: your team, 日報/ category, auto-generated title
-/nikki
+/nippo
 
 # Specify title
-/nikki グリッチの日
+/nippo グリッチの日
 
 # Post to a specific team with custom category
-/nikki myteam 開発日誌
+/nippo myteam 開発日誌
 
 # Full specification
-/nikki myteam 開発日誌 リファクタの日
+/nippo myteam 開発日誌 リファクタの日
 ```
 
 ### What gets generated
@@ -81,7 +81,7 @@ By default, the skill posts to the `taea` team on esa. To change your default te
 ## Notes
 
 - Posts are created as **WIP** so you can review before shipping
-- The scope of each report is from the **last `/nikki` invocation to now** (not midnight-based), which works well for irregular schedules
+- The scope of each report is from the **last `/nippo` invocation to now** (not midnight-based), which works well for irregular schedules
 - When posting to your private esa, personal topics are included. When posting to a team esa, only work-related content is included
 - Titles are auto-generated to capture the essence of the day, or you can specify your own
 
